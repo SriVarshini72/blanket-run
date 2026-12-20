@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donation & Impact Dashboard — Blanket Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="dashboard">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="Blanket Run Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 21C12 21 4.5 15.8 4.5 9.6C4.5 7.06 6.56 5 9.1 5C10.56 5 11.4 5.75 12 6.6C12.6 5.75 13.44 5 14.9 5C17.44 5 19.5 7.06 19.5 9.6C19.5 15.8 12 21 12 21Z" fill="#F97316"/>
+            <path d="M12 8.2V14.8M8.7 11.5H15.3" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Blanket<span>Run</span><span class="brand-tag">Winter Hacks 2026</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="donate.html" class="nav-link">Donate</a>
+        <a href="shelters.html" class="nav-link">Shelters</a>
+        <a href="volunteer.html" class="nav-link">Volunteer</a>
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="donate.html" class="btn btn-primary btn-sm">
+          <i data-lucide="heart-handshake"></i>Donate Now
+        </a>
+      </div>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span>/</span>
+            <span>Dashboard</span>
+          </nav>
+          <h1>Donation &amp; Impact Dashboard</h1>
+          <p>Monitor live donation statuses, recent community activity, and city-wide winter relief impact metrics.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="#impact" class="btn btn-ghost-light">
+            <i data-lucide="bar-chart-3"></i>Impact Metrics
+          </a>
+          <a href="donate.html" class="btn btn-primary">
+            <i data-lucide="plus"></i>Add Donation
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <!-- Donation Dashboard KPI Row -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Donations</span>
+              <span class="kpi-icon navy"><i data-lucide="package"></i></span>
+            </div>
+            <div class="kpi-value" id="kpi-total">0</div>
+            <span class="kpi-sub" id="kpi-total-sub">0 total winter items</span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Available</span>
+              <span class="kpi-icon green"><i data-lucide="sparkles"></i></span>
+            </div>
+            <div class="kpi-value" id="kpi-available">0</div>
+            <span class="kpi-sub">Ready for volunteer pickup</span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Claimed</span>
+              <span class="kpi-icon amber"><i data-lucide="hand"></i></span>
+            </div>
+            <div class="kpi-value" id="kpi-claimed">0</div>
+            <span class="kpi-sub">In transit with volunteers</span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Delivered</span>
+              <span class="kpi-icon blue"><i data-lucide="check-check"></i></span>
+            </div>
+            <div class="kpi-value" id="kpi-delivered">0</div>
+            <span class="kpi-sub">Safely received by shelters</span>
+          </div>
+        </div>
+
+        <!-- Main Donations + Recent Activity Split -->
+        <div class="dashboard-split">
+          <div>
+            <!-- Search & Filter Bar -->
+            <div class="filter-bar">
+              <div class="search-box">
+                <i data-lucide="search"></i>
+                <input type="search" id="dash-search" placeholder="Search by item name, ID, or donor..." aria-label="Search donations">
+              </div>
+
+              <select id="dash-location-filter" class="filter-select" aria-label="Filter by location">
+                <option value="">All Locations</option>
+              </select>
+
+              <select id="dash-status-filter" class="filter-select" aria-label="Filter by status">
+                <option value="">All Statuses</option>
+                <option value="AVAILABLE">Available</option>
+                <option value="CLAIMED">Claimed</option>
+                <option value="PICKED_UP">Picked Up</option>
+                <option value="DELIVERED">Delivered</option>
+              </select>
+            </div>
+
+            <div class="results-meta">
+              <span class="results-count" id="dash-result-count">Loading donations...</span>
+              <div class="view-toggle" role="group" aria-label="View layout">
+                <button type="button" class="view-btn active" id="view-grid-btn" title="Card grid view" aria-label="Card grid view">
+                  <i data-lucide="layout-grid" style="width:17px;height:17px;"></i>
+                </button>
+                <button type="button" class="view-btn" id="view-table-btn" title="Table view" aria-label="Table view">
+                  <i data-lucide="list" style="width:17px;height:17px;"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="dash-donations-container">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </div>
+
+          <!-- Recent Activity Feed -->
+          <aside class="activity-card">
+            <div class="activity-card-head">
+              <h3>Recent Activity</h3>
+              <span class="badge badge-open">Sample Data</span>
+            </div>
+            <div class="activity-list" id="dash-activity-list">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </aside>
+        </div>
+
+        <!-- Impact Dashboard Section -->
+        <section id="impact" style="padding-top:24px;border-top:1px solid var(--border-light);">
+          <div class="section-header left" style="margin-bottom:26px;">
+            <span class="eyebrow warm">Community Impact</span>
+            <h2 class="section-title" style="margin-bottom:6px;">Winter Relief Impact Dashboard</h2>
+            <p class="section-subtitle">Track donation quantities and volunteer delivery progress using live AWS records, alongside sample shelter data.</p>
+          </div>
+
+          <!-- 5 Impact Stat Cards -->
+          <p class="section-description">
+            Donation and delivery metrics are calculated from live AWS records.
+            Shelter request and fulfillment data currently uses sample data.
+          </p>
+          <div class="kpi-grid-5">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Blankets Donated</span>
+                <span class="kpi-icon orange"><i data-lucide="layers"></i></span>
+              </div>
+              <div class="kpi-value" id="imp-blankets">0</div>
+              <span class="kpi-sub">Total blanket units</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Jackets Donated</span>
+                <span class="kpi-icon navy"><i data-lucide="shield"></i></span>
+              </div>
+              <div class="kpi-value" id="imp-jackets">0</div>
+              <span class="kpi-sub">Coats &amp; parkas</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Items Delivered</span>
+                <span class="kpi-icon blue"><i data-lucide="truck"></i></span>
+              </div>
+              <div class="kpi-value" id="imp-delivered">0</div>
+              <span class="kpi-sub">Donation units marked delivered in AWS</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Shelters Helped</span>
+                <span class="kpi-icon green"><i data-lucide="building-2"></i></span>
+              </div>
+              <div class="kpi-value" id="imp-shelters">0</div>
+              <span class="kpi-sub">Partner locations</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Active Volunteers</span>
+                <span class="kpi-icon amber"><i data-lucide="users"></i></span>
+              </div>
+              <div class="kpi-value" id="imp-volunteers">0</div>
+              <span class="kpi-sub">Claimed or delivered</span>
+            </div>
+          </div>
+
+          <!-- Charts Grid -->
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-head">
+                <div>
+                  <h3>Donations by Category</h3>
+                  <p>Total winter units listed across all categories (hover bars for details)</p>
+                </div>
+                <span class="chip"><i data-lucide="bar-chart-2" style="width:14px;height:14px;"></i>Units</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="chart-categories" aria-label="Bar chart of donations by category"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-head">
+                <div>
+                  <h3>Status Breakdown</h3>
+                  <p>Distribution of donation batches</p>
+                </div>
+                <span class="chip"><i data-lucide="pie-chart" style="width:14px;height:14px;"></i>Batches</span>
+              </div>
+              <div class="chart-canvas-wrap" style="height:230px;">
+                <canvas id="chart-status" aria-label="Donut chart of donation statuses"></canvas>
+              </div>
+              <div class="chart-legend" id="status-donut-legend"></div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>Shelter Need vs. Available Supply</h3>
+                <p>Comparison of requested items and fulfilled/available inventory across active shelters</p>
+              </div>
+              <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+                <span class="legend-item"><span class="legend-swatch" style="background:#0B1F3A;"></span>Required</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#F97316;"></span>Available</span>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap tall">
+              <canvas id="chart-shelters" aria-label="Grouped bar chart comparing required and available quantities by shelter"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Data Source & Demo Controls Bar -->
+        <div class="demo-mode-bar">
+          <div class="demo-status">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="data-mode-label">Connecting to AWS API Gateway...</span>
+          </div>
+          <button type="button" class="btn btn-danger-ghost btn-sm" data-reset-demo>
+            <i data-lucide="rotate-ccw"></i>Reset Demo Data
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 21C12 21 4.5 15.8 4.5 9.6C4.5 7.06 6.56 5 9.1 5C10.56 5 11.4 5.75 12 6.6C12.6 5.75 13.44 5 14.9 5C17.44 5 19.5 7.06 19.5 9.6C19.5 15.8 12 21 12 21Z" fill="#F97316"/>
+                <path d="M12 8.2V14.8M8.7 11.5H15.3" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">Blanket<span>Run</span><span class="brand-tag">Winter Hacks 2026</span></span>
+          </a>
+          <p class="footer-desc">Connecting donors, shelters, and volunteers to keep every neighbor warm this winter.</p>
+          <span class="hackathon-pill"><i data-lucide="award" style="width:14px;height:14px;"></i>Winter Hacks 2026 Project</span>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="donate.html">Donate Essentials</a></li>
+            <li><a href="shelters.html">Shelter Requests</a></li>
+            <li><a href="volunteer.html">Volunteer Portal</a></li>
+            <li><a href="dashboard.html">Impact Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="dashboard.html#impact">Impact Analytics</a></li>
+            <li><button type="button" data-reset-demo style="color:inherit;text-align:left;">Reset Demo Data</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li><i data-lucide="mail"></i><span>hello@blanketrun.example.org</span></li>
+            <li><i data-lucide="map-pin"></i><span>Winter Hacks 2026 • Community Relief Track</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Blanket Run — Built for Winter Hacks 2026.</span>
+        <span>AWS-Powered Donation Platform • Powered by HTML5, CSS3 & Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate Winter Essentials — Blanket Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="donate">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="Blanket Run Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 21C12 21 4.5 15.8 4.5 9.6C4.5 7.06 6.56 5 9.1 5C10.56 5 11.4 5.75 12 6.6C12.6 5.75 13.44 5 14.9 5C17.44 5 19.5 7.06 19.5 9.6C19.5 15.8 12 21 12 21Z" fill="#F97316"/>
+            <path d="M12 8.2V14.8M8.7 11.5H15.3" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Blanket<span>Run</span><span class="brand-tag">Winter Hacks 2026</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="donate.html" class="nav-link active">Donate</a>
+        <a href="shelters.html" class="nav-link">Shelters</a>
+        <a href="volunteer.html" class="nav-link">Volunteer</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="volunteer.html" class="btn btn-secondary btn-sm">
+          <i data-lucide="truck"></i>Volunteer Portal
+        </a>
+      </div>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span>/</span>
+            <span>Donate</span>
+          </nav>
+          <h1>Donate Winter Essentials</h1>
+          <p>List blankets, jackets, sweaters, and cold-weather gear so volunteers can match and deliver them directly to nearby shelters.</p>
+        </div>
+        <a href="shelters.html" class="btn btn-ghost-light">
+          <i data-lucide="building-2"></i>View Shelter Needs
+        </a>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <!-- Confirmation Banner shown after submission -->
+        <div class="success-panel" id="donate-success-panel" role="status" aria-live="polite">
+          <div class="success-panel-head">
+            <div class="success-icon-circle">
+              <i data-lucide="check" style="width:24px;height:24px;"></i>
+            </div>
+            <div>
+              <h3>Donation Listed Successfully!</h3>
+              <p style="font-size:0.9rem;color:#047857;">Your donation is now visible on the Dashboard and ready for a volunteer to claim.</p>
+            </div>
+          </div>
+          <div class="success-summary">
+            <div><span>Donation ID</span><strong id="confirm-id">DON-1013</strong></div>
+            <div><span>Item & Quantity</span><strong id="confirm-item">—</strong></div>
+            <div><span>Pickup Zone</span><strong id="confirm-location">—</strong></div>
+            <div><span>Matched Shelter</span><strong id="confirm-shelter">—</strong></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="dashboard.html" class="btn btn-navy btn-sm">
+              <i data-lucide="layout-dashboard"></i>View on Dashboard
+            </a>
+            <a href="volunteer.html" class="btn btn-secondary btn-sm">
+              <i data-lucide="truck"></i>See Volunteer Pickup Queue
+            </a>
+          </div>
+        </div>
+
+        <div class="donate-layout">
+          <!-- Donation Form -->
+          <div class="form-card">
+            <div class="form-card-header">
+              <h2>Donation Details</h2>
+              <p>Fields marked with <span class="required-star">*</span> are required. Donations are securely stored in AWS DynamoDB and updated through our cloud backend.</p>
+            </div>
+
+            <form id="donation-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="donorName">Donor Name <span class="required-star">*</span></label>
+                  <input type="text" id="donorName" name="donorName" class="form-control" placeholder="e.g., Jordan Alvarez" required>
+                  <span class="field-error" id="err-donorName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact">Contact Information <span class="required-star">*</span></label>
+                  <input type="text" id="contact" name="contact" class="form-control" placeholder="Email or phone number" required>
+                  <span class="field-error" id="err-contact"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="category">Item Category <span class="required-star">*</span></label>
+                  <select id="category" name="category" class="form-control" required>
+                    <option value="">Select a category...</option>
+                    <option value="Blankets">Blankets</option>
+                    <option value="Jackets">Jackets</option>
+                    <option value="Sweaters">Sweaters</option>
+                    <option value="Thermal Wear">Thermal Wear</option>
+                    <option value="Gloves & Scarves">Gloves & Scarves</option>
+                    <option value="Winter Boots">Winter Boots</option>
+                    <option value="Other Essentials">Other Essentials</option>
+                  </select>
+                  <span class="field-error" id="err-category"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="quantity">Quantity <span class="required-star">*</span></label>
+                  <input type="number" id="quantity" name="quantity" class="form-control" min="1" max="1000" step="1" placeholder="e.g., 10" required>
+                  <span class="field-error" id="err-quantity"></span>
+                </div>
+
+                <div class="form-group full">
+                  <label class="form-label" for="itemName">Item Name <span class="required-star">*</span></label>
+                  <input type="text" id="itemName" name="itemName" class="form-control" placeholder="e.g., Thermal Fleece Blankets or Down Puffer Jackets" required>
+                  <span class="field-error" id="err-itemName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="location">Collection Location <span class="required-star">*</span></label>
+                  <select id="location" name="location" class="form-control" required>
+                    <option value="">Choose pickup zone...</option>
+                    <option value="Downtown Core">Downtown Core</option>
+                    <option value="Northside District">Northside District</option>
+                    <option value="Eastgate">Eastgate</option>
+                    <option value="West End">West End</option>
+                    <option value="Riverside">Riverside</option>
+                  </select>
+                  <span class="field-error" id="err-location"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="destinationShelter">Match With Shelter (Optional)</label>
+                  <select id="destinationShelter" name="destinationShelter" class="form-control">
+                    <option value="">No specific shelter (match later)</option>
+                  </select>
+                  <span class="field-hint">Helps volunteers prioritize urgent routes.</span>
+                </div>
+
+                <div class="form-group full">
+                  <label class="form-label" for="description">Additional Description</label>
+                  <textarea id="description" name="description" class="form-control" placeholder="Share sizes, condition (new / freshly laundered), packaging details, or best pickup hours..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <span class="field-hint">
+                  <i data-lucide="shield-check" style="width:14px;height:14px;vertical-align:-2px;color:#059669;"></i>
+                  Contact details are shown only to coordinate pickup.
+                </span>
+                <button type="submit" class="btn btn-primary btn-lg">
+                  <i data-lucide="send"></i>Submit Donation
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Sidebar -->
+          <aside class="side-stack">
+            <div class="card card-elevated">
+              <h3 style="font-size:1.08rem;margin-bottom:4px;">Quick Match Urgent Needs</h3>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">Click any request below to prefill the form automatically.</p>
+              <div class="mini-need-list" id="sidebar-urgent-needs">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:1.04rem;margin-bottom:4px;">Donation Guidelines</h3>
+              <ul class="guideline-list">
+                <li><i data-lucide="check-circle-2"></i><span>Ensure blankets, coats, and sweaters are clean, dry, and ready to wear.</span></li>
+                <li><i data-lucide="check-circle-2"></i><span>Bundle pairs of gloves, scarves, or socks together when possible.</span></li>
+                <li><i data-lucide="check-circle-2"></i><span>Note sizes and pickup hours inside the description box.</span></li>
+                <li><i data-lucide="check-circle-2"></i><span>One listing per category makes volunteer sorting faster and avoids duplicates.</span></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 21C12 21 4.5 15.8 4.5 9.6C4.5 7.06 6.56 5 9.1 5C10.56 5 11.4 5.75 12 6.6C12.6 5.75 13.44 5 14.9 5C17.44 5 19.5 7.06 19.5 9.6C19.5 15.8 12 21 12 21Z" fill="#F97316"/>
+                <path d="M12 8.2V14.8M8.7 11.5H15.3" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">Blanket<span>Run</span><span class="brand-tag">Winter Hacks 2026</span></span>
+          </a>
+          <p class="footer-desc">Connecting donors, shelters, and volunteers to keep every neighbor warm this winter.</p>
+          <span class="hackathon-pill"><i data-lucide="award" style="width:14px;height:14px;"></i>Winter Hacks 2026 Project</span>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="donate.html">Donate Essentials</a></li>
+            <li><a href="shelters.html">Shelter Requests</a></li>
+            <li><a href="volunteer.html">Volunteer Portal</a></li>
+            <li><a href="dashboard.html">Impact Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="dashboard.html#impact">Impact Analytics</a></li>
+            <li><button type="button" data-reset-demo style="color:inherit;text-align:left;">Reset Demo Data</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li><i data-lucide="mail"></i><span>hello@blanketrun.example.org</span></li>
+            <li><i data-lucide="map-pin"></i><span>Winter Hacks 2026 • Community Relief Track</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Blanket Run — Built for Winter Hacks 2026.</span>
+        <span>AWS-Powered Donation Platform • Powered by HTML5, CSS3 & Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

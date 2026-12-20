@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Portal — Blanket Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="volunteer">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="Blanket Run Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 21C12 21 4.5 15.8 4.5 9.6C4.5 7.06 6.56 5 9.1 5C10.56 5 11.4 5.75 12 6.6C12.6 5.75 13.44 5 14.9 5C17.44 5 19.5 7.06 19.5 9.6C19.5 15.8 12 21 12 21Z" fill="#F97316"/>
+            <path d="M12 8.2V14.8M8.7 11.5H15.3" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Blanket<span>Run</span><span class="brand-tag">Winter Hacks 2026</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="donate.html" class="nav-link">Donate</a>
+        <a href="shelters.html" class="nav-link">Shelters</a>
+        <a href="volunteer.html" class="nav-link active">Volunteer</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-secondary btn-sm">
+          <i data-lucide="layout-dashboard"></i>Dashboard
+        </a>
+      </div>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span>/</span>
+            <span>Volunteer</span>
+          </nav>
+          <h1>Volunteer Pickup Dashboard</h1>
+          <p>Claim available winter donations, see matched shelter destinations, and confirm deliveries in one tap.</p>
+        </div>
+        <a href="donate.html" class="btn btn-ghost-light">
+          <i data-lucide="plus-circle"></i>Log New Donation
+        </a>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <!-- AWS DynamoDB Notice Banner -->
+        <div class="info-banner" role="note">
+          <div class="info-banner-icon">
+            <i data-lucide="shield-alert" style="width:19px;height:19px;"></i>
+          </div>
+          <div>
+            <h4>AWS Conflict-Free Claim Protection</h4>
+            <p>
+              Claims are verified by the AWS backend using <strong>conditional DynamoDB writes</strong>. If two volunteers try to claim the same donation, only one claim succeeds; the other receives a conflict response.
+            </p>
+          </div>
+        </div>
+
+        <!-- Active Volunteer Identity Bar -->
+        <div class="volunteer-identity-bar">
+          <div class="identity-left">
+            <div class="avatar-circle" id="volunteer-avatar">V</div>
+            <div>
+              <h3 style="font-size:1rem;margin-bottom:2px;">Active Volunteer Profile</h3>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">Enter your name so claimed pickups record who is delivering them.</p>
+            </div>
+          </div>
+          <div class="identity-input-wrap">
+            <label for="volunteer-name-input" class="sr-only">Volunteer Name</label>
+            <input type="text" id="volunteer-name-input" placeholder="e.g., Maya Chen">
+            <button type="button" class="btn btn-navy btn-sm" id="save-volunteer-btn">
+              <i data-lucide="check"></i>Save Name
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs & Filters -->
+        <div class="dash-section-tabs">
+          <div class="pill-tabs" role="tablist" aria-label="Filter volunteer pickups by status">
+            <button type="button" class="pill-tab active" data-vol-tab="AVAILABLE" role="tab">
+              Available <span class="pill-count" id="tab-count-avail">0</span>
+            </button>
+            <button type="button" class="pill-tab" data-vol-tab="CLAIMED" role="tab">
+              Claimed <span class="pill-count" id="tab-count-claimed">0</span>
+            </button>
+            <button type="button" class="pill-tab" data-vol-tab="DELIVERED" role="tab">
+              Delivered <span class="pill-count" id="tab-count-delivered">0</span>
+            </button>
+            <button type="button" class="pill-tab" data-vol-tab="ALL" role="tab">
+              All <span class="pill-count" id="tab-count-all">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="search" id="vol-search" placeholder="Search by Donation ID, item name, or shelter..." aria-label="Search donations">
+          </div>
+          <select id="vol-location-filter" class="filter-select" aria-label="Filter pickup location">
+            <option value="">All Pickup Zones</option>
+          </select>
+        </div>
+
+        <!-- Pickup Cards Grid -->
+        <div class="cards-grid" id="volunteer-grid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Claim Donation Modal -->
+  <div class="modal-overlay" id="claim-modal" role="dialog" aria-modal="true" aria-labelledby="claim-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="claim-modal-title">Confirm Donation Claim</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary);">Reserve this pickup so no other volunteer duplicates the trip.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="modal-detail-box" id="modal-claim-summary"></div>
+
+      <div class="form-group" style="margin-bottom:14px;">
+        <label class="form-label" for="modal-volunteer-name">Volunteer Name <span class="required-star">*</span></label>
+        <input type="text" id="modal-volunteer-name" class="form-control" placeholder="Enter your full name">
+      </div>
+
+      <p style="font-size:0.82rem;color:var(--text-muted);">The destination shelter is taken from the donation details. Claiming a donation does not change its destination.</p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirm-claim-btn">
+          <i data-lucide="hand"></i>Confirm Claim
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 21C12 21 4.5 15.8 4.5 9.6C4.5 7.06 6.56 5 9.1 5C10.56 5 11.4 5.75 12 6.6C12.6 5.75 13.44 5 14.9 5C17.44 5 19.5 7.06 19.5 9.6C19.5 15.8 12 21 12 21Z" fill="#F97316"/>
+                <path d="M12 8.2V14.8M8.7 11.5H15.3" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">Blanket<span>Run</span><span class="brand-tag">Winter Hacks 2026</span></span>
+          </a>
+          <p class="footer-desc">Connecting donors, shelters, and volunteers to keep every neighbor warm this winter.</p>
+          <span class="hackathon-pill"><i data-lucide="award" style="width:14px;height:14px;"></i>Winter Hacks 2026 Project</span>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="donate.html">Donate Essentials</a></li>
+            <li><a href="shelters.html">Shelter Requests</a></li>
+            <li><a href="volunteer.html">Volunteer Portal</a></li>
+            <li><a href="dashboard.html">Impact Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="dashboard.html#impact">Impact Analytics</a></li>
+            <li><button type="button" data-reset-demo style="color:inherit;text-align:left;">Reset Demo Data</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li><i data-lucide="mail"></i><span>hello@blanketrun.example.org</span></li>
+            <li><i data-lucide="map-pin"></i><span>Winter Hacks 2026 • Community Relief Track</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Blanket Run — Built for Winter Hacks 2026.</span>
+        <span>AWS-Powered Donation Platform • Powered by HTML5, CSS3 & Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>
